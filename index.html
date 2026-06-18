@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>观小猿 · 端午粽子盲盒</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+  <!-- 粒子画布（SSR 爆炸效果）-->
+  <canvas id="particle-canvas"></canvas>
+  <!-- SSR 白色闪光层 -->
+  <div id="flash-overlay"></div>
+
+  <!-- ============================================
+       屏幕 1：首页
+       ============================================ -->
+  <div id="screen-home" class="screen active">
+
+    <!-- 月亮 -->
+    <div class="deco-moon"></div>
+
+    <!-- 芦苇 左侧 -->
+    <svg class="deco-reed reed-left" viewBox="0 0 80 320" fill="none">
+      <line x1="22" y1="320" x2="22" y2="55" stroke="#4a8c2a" stroke-width="2.5"/>
+      <ellipse cx="22" cy="45" rx="6" ry="24" fill="#5a9c34" opacity="0.9"/>
+      <path d="M22,240 C55,205 62,168 42,152" stroke="#4a8c2a" stroke-width="1.8" fill="none"/>
+      <path d="M22,182 C55,148 58,115 38,103" stroke="#4a8c2a" stroke-width="1.5" fill="none"/>
+      <line x1="50" y1="320" x2="50" y2="88" stroke="#3d7a22" stroke-width="2"/>
+      <ellipse cx="50" cy="78" rx="5" ry="19" fill="#4a8c2a" opacity="0.8"/>
+      <path d="M50,208 C22,180 18,153 34,140" stroke="#3d7a22" stroke-width="1.5" fill="none"/>
+      <line x1="70" y1="320" x2="70" y2="115" stroke="#4a8c2a" stroke-width="1.5"/>
+      <ellipse cx="70" cy="107" rx="4" ry="16" fill="#5a9c34" opacity="0.7"/>
+    </svg>
+
+    <!-- 芦苇 右侧 -->
+    <svg class="deco-reed reed-right" viewBox="0 0 80 320" fill="none">
+      <line x1="58" y1="320" x2="58" y2="55" stroke="#4a8c2a" stroke-width="2.5"/>
+      <ellipse cx="58" cy="45" rx="6" ry="24" fill="#5a9c34" opacity="0.9"/>
+      <path d="M58,240 C25,205 18,168 38,152" stroke="#4a8c2a" stroke-width="1.8" fill="none"/>
+      <path d="M58,182 C25,148 22,115 42,103" stroke="#4a8c2a" stroke-width="1.5" fill="none"/>
+      <line x1="30" y1="320" x2="30" y2="88" stroke="#3d7a22" stroke-width="2"/>
+      <ellipse cx="30" cy="78" rx="5" ry="19" fill="#4a8c2a" opacity="0.8"/>
+      <path d="M30,208 C58,180 62,153 46,140" stroke="#3d7a22" stroke-width="1.5" fill="none"/>
+      <line x1="10" y1="320" x2="10" y2="115" stroke="#4a8c2a" stroke-width="1.5"/>
+      <ellipse cx="10" cy="107" rx="4" ry="16" fill="#5a9c34" opacity="0.7"/>
+    </svg>
+
+    <!-- 水面：波纹 + 荷叶 + 龙舟 -->
+    <div class="water-surface">
+      <!-- 远景波纹 -->
+      <div class="wave-wrap wave-c">
+        <svg viewBox="0 0 2880 60" preserveAspectRatio="none" style="width:100%;height:100%">
+          <path d="M0,22 C180,44 360,6 540,26 C720,46 900,10 1080,28 C1260,46 1350,14 1440,22 C1620,44 1800,6 1980,26 C2160,46 2340,10 2520,28 C2700,46 2790,14 2880,22 L2880,60 L0,60 Z" fill="#060F0A"/>
+        </svg>
+      </div>
+      <!-- 中景波纹 -->
+      <div class="wave-wrap wave-b">
+        <svg viewBox="0 0 2880 85" preserveAspectRatio="none" style="width:100%;height:100%">
+          <path d="M0,30 C240,62 480,5 720,35 C960,65 1200,12 1440,30 C1680,62 1920,5 2160,35 C2400,65 2640,12 2880,30 L2880,85 L0,85 Z" fill="#060D1A"/>
+        </svg>
+      </div>
+      <!-- 荷叶 -->
+      <svg class="deco-lotus" style="--ldur:7.5s;left:12%;bottom:28px;" viewBox="0 0 60 36" width="58" height="36">
+        <ellipse cx="30" cy="24" rx="27" ry="13" fill="#2d6625" opacity="0.85"/>
+        <path d="M30,24 L6,10 M30,24 L54,10 M30,24 L30,4" stroke="#3d7a33" stroke-width="1.5" fill="none"/>
+        <ellipse cx="30" cy="11" rx="7" ry="5" fill="#c0446e" opacity="0.75"/>
+      </svg>
+      <svg class="deco-lotus" style="--ldur:9.5s;right:16%;bottom:18px;" viewBox="0 0 50 30" width="48" height="30">
+        <ellipse cx="25" cy="20" rx="22" ry="10" fill="#3d7a33" opacity="0.7"/>
+        <path d="M25,20 L5,8 M25,20 L45,8 M25,20 L25,3" stroke="#4a9040" stroke-width="1.2" fill="none"/>
+      </svg>
+      <!-- 龙舟 -->
+      <div class="deco-boat-wrapper">
+        <svg class="deco-boat" viewBox="0 0 320 90" fill="none">
+          <path d="M30,58 C100,78 220,78 292,58 L287,48 C218,68 102,68 35,48 Z" fill="#8B1A1A"/>
+          <path d="M30,58 C8,52 3,35 14,28 C19,25 26,32 29,44 Z" fill="#C0392B"/>
+          <circle cx="11" cy="31" r="2.5" fill="#FFD700"/>
+          <path d="M292,58 C308,52 315,38 308,32 L298,46 Z" fill="#8B1A1A"/>
+          <path d="M35,48 C102,62 218,62 287,48 L285,44 C215,58 105,58 37,44 Z" fill="#6B1010"/>
+          <ellipse cx="161" cy="44" rx="13" ry="9" fill="#C8901A"/>
+          <ellipse cx="161" cy="40" rx="13" ry="6" fill="#E0AA20"/>
+          <line x1="161" y1="44" x2="161" y2="8" stroke="#C8901A" stroke-width="2"/>
+          <path d="M161,8 L180,17 L161,26 Z" fill="#C0392B"/>
+          <ellipse cx="80"  cy="40" rx="5" ry="7" fill="#5A1A0A"/>
+          <ellipse cx="112" cy="40" rx="5" ry="7" fill="#5A1A0A"/>
+          <ellipse cx="212" cy="40" rx="5" ry="7" fill="#5A1A0A"/>
+          <ellipse cx="244" cy="40" rx="5" ry="7" fill="#5A1A0A"/>
+          <line x1="80"  y1="48" x2="56"  y2="65" stroke="#7B4A1A" stroke-width="2.5"/>
+          <line x1="112" y1="48" x2="92"  y2="65" stroke="#7B4A1A" stroke-width="2.5"/>
+          <line x1="212" y1="48" x2="232" y2="65" stroke="#7B4A1A" stroke-width="2.5"/>
+          <line x1="244" y1="48" x2="264" y2="65" stroke="#7B4A1A" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <!-- 前景波纹（遮住船底，制造入水感）-->
+      <div class="wave-wrap wave-a">
+        <svg viewBox="0 0 2880 120" preserveAspectRatio="none" style="width:100%;height:100%">
+          <path d="M0,50 C360,95 720,8 1080,55 C1260,78 1350,38 1440,50 C1800,95 2160,8 2520,55 C2700,78 2790,38 2880,50 L2880,120 L0,120 Z" fill="#0A1625"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="home-content">
+      <div class="home-logo">
+        <img src="assets/gxy-hero.png" alt="观小猿" class="home-logo-img">
+      </div>
+      <h1 class="home-title">观小猿<br>端午粽子盲盒</h1>
+      <p class="home-subtitle">千人千签 · 投我一粽</p>
+      <div class="home-tags">
+        <span class="home-tag">🥩 咸党</span>
+        <span class="home-tag">🍯 甜党</span>
+        <span class="home-tag">🌶️ 异端</span>
+        <span class="home-tag">✦ SSR 限定粽</span>
+      </div>
+      <button class="btn-start" id="btn-start">开始抽签</button>
+    </div>
+  </div>
+
+  <!-- ============================================
+       屏幕 2：选择
+       ============================================ -->
+  <div id="screen-select" class="screen">
+    <div class="select-header">
+      <h2>选家乡 · 定星座</h2>
+      <p>两步定制你的专属端午粽</p>
+    </div>
+
+    <div class="section-block">
+      <div class="section-label">🏠 家乡阵营</div>
+      <div class="camp-grid">
+        <button class="camp-btn" data-camp="咸党">
+          <span class="camp-emoji">🥩</span>
+          <span class="camp-name">咸党</span>
+          <span class="camp-desc">鲜肉蛋黄派</span>
+        </button>
+        <button class="camp-btn" data-camp="甜党">
+          <span class="camp-emoji">🍯</span>
+          <span class="camp-name">甜党</span>
+          <span class="camp-desc">蜜枣豆沙派</span>
+        </button>
+        <button class="camp-btn" data-camp="异端">
+          <span class="camp-emoji">🌶️</span>
+          <span class="camp-name">异端</span>
+          <span class="camp-desc">辣粽碱水派</span>
+        </button>
+      </div>
+      <div class="province-row" id="province-row" style="display:none">
+        <span class="province-row-label">地区：</span>
+        <div class="province-chips" id="province-chips"></div>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <div class="section-label">⭐ 星座</div>
+      <div class="zodiac-grid" id="zodiac-grid"></div>
+    </div>
+
+    <div class="select-footer">
+      <div class="selection-preview" id="selection-preview">请先选择家乡阵营和星座</div>
+      <button class="btn-primary" id="btn-open" disabled>观小猿开始包粽！</button>
+    </div>
+  </div>
+
+  <!-- ============================================
+       屏幕 3：开盒动画
+       ============================================ -->
+  <div id="screen-opening" class="screen">
+    <!-- 开盒水面 -->
+    <div class="water-surface water-surface-sm">
+      <div class="wave-wrap wave-b">
+        <svg viewBox="0 0 2880 85" preserveAspectRatio="none" style="width:100%;height:100%">
+          <path d="M0,30 C240,62 480,5 720,35 C960,65 1200,12 1440,30 C1680,62 1920,5 2160,35 C2400,65 2640,12 2880,30 L2880,85 L0,85 Z" fill="#060D0A"/>
+        </svg>
+      </div>
+      <div class="wave-wrap wave-a">
+        <svg viewBox="0 0 2880 120" preserveAspectRatio="none" style="width:100%;height:100%">
+          <path d="M0,50 C360,95 720,8 1080,55 C1260,78 1350,38 1440,50 C1800,95 2160,8 2520,55 C2700,78 2790,38 2880,50 L2880,120 L0,120 Z" fill="#0A1410"/>
+        </svg>
+      </div>
+    </div>
+    <p class="opening-hint" id="opening-hint">点击粽子，让观小猿来剥！</p>
+    <img src="assets/gxy-hold.png" id="gxy-opener" class="gxy-opener" alt="观小猿">
+
+    <div class="zongzi-area">
+      <div class="zongzi-glow-ring" id="glow-ring"></div>
+      <div class="zongzi-container" id="zongzi-container">
+        <!-- 粽叶 -->
+        <div class="leaf leaf-1"></div>
+        <div class="leaf leaf-2"></div>
+        <div class="leaf leaf-3"></div>
+        <div class="leaf leaf-4"></div>
+        <div class="leaf leaf-5"></div>
+        <!-- 绳子 -->
+        <div class="zongzi-rope">
+          <div class="rope-h"></div>
+          <div class="rope-v"></div>
+        </div>
+        <!-- 粽身 -->
+        <div class="zongzi-body" id="zongzi-body">
+          <div class="body-inner"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       屏幕 4：签卡
+       ============================================ -->
+  <div id="screen-card" class="screen">
+    <div class="card-scene">
+      <div id="result-card" class="card"></div>
+    </div>
+    <div class="card-actions">
+      <button class="btn-secondary" id="btn-again">🎋 再抽一次</button>
+      <button class="btn-primary"   id="btn-share">📸 截图分享</button>
+    </div>
+  </div>
+
+  </div><!-- /#app -->
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
